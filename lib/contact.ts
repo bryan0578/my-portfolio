@@ -13,6 +13,26 @@ export function buildMailtoHref(
   return `mailto:${email}${query ? `?${query}` : ""}`
 }
 
+export const defaultJobInquirySubject =
+  "Full-Time Opportunity: Senior Software Engineer / SAP BTP Technical Lead"
+
+export const defaultJobInquiryBody = [
+  "Hi Bryan,",
+  "",
+  "I am reaching out regarding a potential full-time opportunity.",
+  "",
+  "- Company:",
+  "- Role / title:",
+  "- Work arrangement / location:",
+  "- Compensation range (if available):",
+  "- Primary technology stack:",
+  "- Brief role summary:",
+  "",
+  "I would appreciate the opportunity to discuss fit and next steps.",
+  "",
+  "Thank you,",
+].join("\n")
+
 export const defaultConsultingSubject =
   "Inquiry from Portfolio: SAP BTP / Enterprise Consulting"
 
