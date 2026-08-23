@@ -35,6 +35,7 @@ export function AIChatBubble() {
   const [error, setError] = useState<string | null>(null)
 
   const scrollRef = useRef<HTMLDivElement | null>(null)
+  const inputId = "site-assistant-message"
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -115,6 +116,7 @@ export function AIChatBubble() {
         <PopoverTrigger asChild>
           <Button
             size="lg"
+            aria-label={isOpen ? "Close site assistant" : "Open site assistant"}
             className={`
               rounded-full size-14 p-0 shadow-lg
               transition-all duration-300
@@ -122,8 +124,11 @@ export function AIChatBubble() {
               ${isOpen ? "bg-accent text-accent-foreground" : "bg-primary text-primary-foreground"}
             `}
           >
-            {isOpen ? <X className="size-5" /> : <MessageCircle className="size-5" />}
-            <span className="sr-only">Chat with Bryan Cash&apos;s site assistant</span>
+            {isOpen ? (
+              <X className="size-5" aria-hidden="true" />
+            ) : (
+              <MessageCircle className="size-5" aria-hidden="true" />
+            )}
           </Button>
         </PopoverTrigger>
 
@@ -131,12 +136,13 @@ export function AIChatBubble() {
           side="top"
           align="end"
           sideOffset={16}
+          aria-label="Bryan Cash site assistant"
           className="w-[min(calc(100vw-2rem),24rem)] p-0 border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl"
         >
           <div className="p-4 border-b border-border/50">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="relative">
+                <div className="relative" aria-hidden="true">
                   <div className="size-10 rounded-full bg-gradient-to-br from-primary/20 to-accent flex items-center justify-center">
                     <MessageCircle className="size-5 text-foreground" />
                   </div>
@@ -162,12 +168,12 @@ export function AIChatBubble() {
               >
                 {mode === "ai" ? (
                   <>
-                    <Sparkles className="size-3" />
+                    <Sparkles className="size-3" aria-hidden="true" />
                     AI
                   </>
                 ) : (
                   <>
-                    <Bot className="size-3" />
+                    <Bot className="size-3" aria-hidden="true" />
                     Fallback
                   </>
                 )}
@@ -179,7 +185,14 @@ export function AIChatBubble() {
             ref={scrollRef}
             className="p-4 min-h-[240px] max-h-[360px] overflow-y-auto"
           >
-            <div className="space-y-4">
+            <div
+              className="space-y-4"
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions text"
+              aria-busy={isLoading}
+              aria-label="Site assistant conversation"
+            >
               {messages.map((msg, index) => (
                 <div
                   key={`${msg.role}-${index}`}
@@ -188,7 +201,10 @@ export function AIChatBubble() {
                   }`}
                 >
                   {msg.role === "assistant" && (
-                    <div className="size-8 shrink-0 rounded-full bg-accent flex items-center justify-center">
+                    <div
+                      className="size-8 shrink-0 rounded-full bg-accent flex items-center justify-center"
+                      aria-hidden="true"
+                    >
                       <MessageCircle className="size-4 text-accent-foreground" />
                     </div>
                   )}
@@ -200,6 +216,9 @@ export function AIChatBubble() {
                         : "bg-primary text-primary-foreground rounded-tr-none"
                     }`}
                   >
+                    <span className="sr-only">
+                      {msg.role === "assistant" ? "Assistant: " : "You: "}
+                    </span>
                     {msg.content}
                   </div>
                 </div>
@@ -207,18 +226,24 @@ export function AIChatBubble() {
 
               {isLoading && (
                 <div className="flex gap-3">
-                  <div className="size-8 shrink-0 rounded-full bg-accent flex items-center justify-center">
+                  <div
+                    className="size-8 shrink-0 rounded-full bg-accent flex items-center justify-center"
+                    aria-hidden="true"
+                  >
                     <MessageCircle className="size-4 text-accent-foreground" />
                   </div>
-                  <div className="bg-secondary/50 rounded-lg rounded-tl-none px-3 py-2 text-sm text-foreground/90 flex items-center gap-2">
-                    <Loader2 className="size-4 animate-spin" />
+                  <div
+                    className="bg-secondary/50 rounded-lg rounded-tl-none px-3 py-2 text-sm text-foreground/90 flex items-center gap-2"
+                    role="status"
+                  >
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                     Thinking...
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="flex flex-wrap gap-2 mt-4">
+            <div className="flex flex-wrap gap-2 mt-4" aria-label="Suggested questions">
               {quickActions.map((action) =>
                 action.type === "link" ? (
                   <a
@@ -248,7 +273,9 @@ export function AIChatBubble() {
             )}
 
             {error && (
-              <p className="mt-2 text-[11px] text-amber-400">{error}</p>
+              <p className="mt-2 text-[11px] text-amber-400" role="alert">
+                {error}
+              </p>
             )}
           </div>
 
@@ -260,11 +287,16 @@ export function AIChatBubble() {
               }}
               className="flex gap-2"
             >
+              <label htmlFor={inputId} className="sr-only">
+                Message the site assistant
+              </label>
               <input
+                id={inputId}
                 type="text"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Ask about skills, projects, or contact..."
+                autoComplete="off"
                 className="flex-1 px-3 py-2 text-sm bg-secondary/50 border border-border/50 rounded-lg placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 focus:border-transparent text-foreground"
               />
               <Button
@@ -274,9 +306,9 @@ export function AIChatBubble() {
                 disabled={!canSend}
               >
                 {isLoading ? (
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                 ) : (
-                  <Send className="size-4" />
+                  <Send className="size-4" aria-hidden="true" />
                 )}
                 <span className="sr-only">Send message</span>
               </Button>
