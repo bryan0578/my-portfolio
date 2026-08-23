@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
@@ -14,21 +14,62 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ] as const
 
+const focusableSelector = [
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "[tabindex]:not([tabindex='-1'])",
+].join(",")
+
 export function SiteHeader() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const mobileDialogRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!mobileOpen) return
 
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+
+    const dialog = mobileDialogRef.current
+    const firstFocusable = dialog?.querySelector<HTMLElement>(focusableSelector)
+    firstFocusable?.focus()
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.preventDefault()
         setMobileOpen(false)
+        requestAnimationFrame(() => menuButtonRef.current?.focus())
+        return
+      }
+
+      if (event.key !== "Tab" || !dialog) return
+
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(focusableSelector)
+      ).filter((element) => !element.hasAttribute("disabled") && element.tabIndex !== -1)
+
+      if (focusable.length === 0) {
+        event.preventDefault()
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
 
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = "hidden"
     window.addEventListener("keydown", onKeyDown)
 
     return () => {
@@ -37,7 +78,12 @@ export function SiteHeader() {
     }
   }, [mobileOpen])
 
-  const closeMobileMenu = () => setMobileOpen(false)
+  const closeMobileMenu = (restoreFocus = false) => {
+    setMobileOpen(false)
+    if (restoreFocus) {
+      requestAnimationFrame(() => menuButtonRef.current?.focus())
+    }
+  }
 
   const isActiveRoute = (href: string) =>
     pathname === href ||
@@ -64,6 +110,7 @@ export function SiteHeader() {
               <Link
                 key={href}
                 href={href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "px-2.5 py-1.5 text-body-sm font-medium whitespace-nowrap rounded-md transition-colors",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -79,11 +126,15 @@ export function SiteHeader() {
         </nav>
 
         <button
+          ref={menuButtonRef}
           type="button"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
+          aria-haspopup="dialog"
           aria-controls="mobile-site-menu"
-          onClick={() => setMobileOpen((prev) => !prev)}
+          onClick={() =>
+            mobileOpen ? closeMobileMenu(true) : setMobileOpen(true)
+          }
           className={cn(
             "lg:hidden inline-flex items-center justify-center rounded-md border border-border/60 bg-card/50 text-foreground",
             "h-11 w-11 transition-colors",
@@ -99,39 +150,53 @@ export function SiteHeader() {
         <>
           <div
             className="lg:hidden fixed inset-0 z-40 bg-black/50"
-            onClick={closeMobileMenu}
+            onClick={() => closeMobileMenu(true)}
             aria-hidden="true"
           />
 
-          <nav
+          <div
             id="mobile-site-menu"
-            aria-label="Mobile navigation"
+            ref={mobileDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
             className="lg:hidden fixed top-16 left-0 right-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur-xl shadow-lg"
           >
-            <ul className="px-4 py-3 space-y-1">
-              {navLinks.map(({ href, label }) => {
-                const isActive = isActiveRoute(href)
+            <button
+              type="button"
+              onClick={() => closeMobileMenu(true)}
+              className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-3 focus:z-10 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-body-sm focus:font-medium focus:text-foreground focus:outline-none focus:ring-2 focus:ring-border-focus/70 focus:ring-offset-2 focus:ring-offset-background"
+            >
+              Close navigation menu
+            </button>
 
-                return (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      onClick={closeMobileMenu}
-                      className={cn(
-                        "flex items-center rounded-md px-3 min-h-11 text-body transition-colors",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                        isActive
-                          ? "text-brand-primary font-medium bg-brand-soft"
-                          : "text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06]"
-                      )}
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
+            <nav aria-label="Mobile navigation">
+              <ul className="px-4 py-3 space-y-1">
+                {navLinks.map(({ href, label }) => {
+                  const isActive = isActiveRoute(href)
+
+                  return (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        aria-current={isActive ? "page" : undefined}
+                        onClick={() => closeMobileMenu(false)}
+                        className={cn(
+                          "flex items-center rounded-md px-3 min-h-11 text-body transition-colors",
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                          isActive
+                            ? "text-brand-primary font-medium bg-brand-soft"
+                            : "text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06]"
+                        )}
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </nav>
+          </div>
         </>
       ) : null}
     </header>
