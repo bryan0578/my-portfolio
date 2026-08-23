@@ -76,7 +76,7 @@ export function ArchitectureBlock({
               <Card variant="surface" className="overflow-hidden">
                 <CardHeader>
                   <div className="flex items-center gap-2">
-                    <Layers className="size-5 text-mint" />
+                    <Layers className="size-5 text-mint" aria-hidden="true" />
                     <CardTitle className="text-lg">
                       {deepDive?.title || "Project Details"}
                     </CardTitle>
@@ -113,13 +113,17 @@ export function ArchitectureBlock({
                   variant="ghost"
                   size="sm"
                   onClick={handleCopy}
+                  aria-label={copied ? "Code copied" : "Copy code to clipboard"}
                   className="text-muted-foreground hover:text-foreground"
                 >
                   {copied ? (
-                    <Check className="size-4 text-mint" />
+                    <Check className="size-4 text-mint" aria-hidden="true" />
                   ) : (
-                    <Copy className="size-4" />
+                    <Copy className="size-4" aria-hidden="true" />
                   )}
+                  <span className="sr-only" aria-live="polite">
+                    {copied ? "Code copied to clipboard" : ""}
+                  </span>
                 </Button>
               </CardHeader>
 
