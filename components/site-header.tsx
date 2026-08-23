@@ -162,6 +162,14 @@ export function SiteHeader() {
             aria-label="Site navigation"
             className="lg:hidden fixed top-16 left-0 right-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur-xl shadow-lg"
           >
+            <button
+              type="button"
+              onClick={() => closeMobileMenu(true)}
+              className="sr-only focus:not-sr-only focus:absolute focus:right-4 focus:top-3 focus:z-10 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-body-sm focus:font-medium focus:text-foreground focus:outline-none focus:ring-2 focus:ring-border-focus/70 focus:ring-offset-2 focus:ring-offset-background"
+            >
+              Close navigation menu
+            </button>
+
             <nav aria-label="Mobile navigation">
               <ul className="px-4 py-3 space-y-1">
                 {navLinks.map(({ href, label }) => {
