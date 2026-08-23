@@ -34,14 +34,15 @@ export const aboutPageMetadata = createPageMetadata({
 })
 
 export const contactPageMetadata = createPageMetadata({
-  title: "Contact & Hire",
+  title: "Contact Bryan Cash | Senior Software Engineer & SAP BTP Technical Lead",
   description: contactContent.intro[0],
   path: "/contact",
   keywords: [
-    "hire SAP BTP developer",
-    "contact SAP consultant",
-    "Salesforce contractor",
-    "enterprise developer for hire",
+    "hire senior software engineer",
+    "SAP BTP technical lead",
+    "senior SAPUI5 developer",
+    "enterprise frontend engineer",
+    "SAP Fiori developer",
   ],
 })
 
