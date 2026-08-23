@@ -1,6 +1,11 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { AnalyticsLink } from "@/components/analytics-link"
+import {
+  buildMailtoHref,
+  defaultJobInquiryBody,
+  defaultJobInquirySubject,
+} from "@/lib/contact"
 
 export const metadata: Metadata = {
   title: "Resume | Senior Software Engineer & SAP BTP Technical Lead",
@@ -17,6 +22,11 @@ const skills = [
 ] as const
 
 export default function ResumePage() {
+  const jobMailtoHref = buildMailtoHref(
+    defaultJobInquirySubject,
+    defaultJobInquiryBody
+  )
+
   return (
     <article className="mx-auto max-w-4xl">
       <div className="flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-end sm:justify-between">
@@ -29,13 +39,22 @@ export default function ResumePage() {
             Senior Software Engineer · SAP BTP Technical Lead · SAPUI5/Fiori · Enterprise Frontend
           </p>
         </div>
-        <AnalyticsLink
-          href="/resume/Bryan-Cash-Resume.pdf"
-          event="resume_downloaded"
-          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-brand-primary px-5 py-3 text-center font-semibold text-black transition hover:opacity-90"
-        >
-          Download current resume
-        </AnalyticsLink>
+        <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+          <AnalyticsLink
+            href="/resume/Bryan-Cash-Resume.pdf"
+            event="resume_downloaded"
+            className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand-primary px-5 py-3 text-center font-semibold text-black transition hover:opacity-90"
+          >
+            Download current resume
+          </AnalyticsLink>
+          <AnalyticsLink
+            href={jobMailtoHref}
+            event="job_inquiry_started"
+            className="inline-flex min-h-11 items-center justify-center rounded-md border border-border px-5 py-2 text-center text-sm font-semibold text-foreground transition hover:border-brand-primary hover:text-brand-primary"
+          >
+            Discuss a role
+          </AnalyticsLink>
+        </div>
       </div>
 
       <section className="py-10">

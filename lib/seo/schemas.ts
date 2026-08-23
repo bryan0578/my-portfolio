@@ -2,7 +2,6 @@ import {
   CONTACT_EMAIL,
   GITHUB_URL,
   LINKEDIN_URL,
-  ORGANIZATION_ID,
   PERSON_ID,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -23,7 +22,7 @@ export function buildPersonSchema() {
     name: SITE_NAME,
     url: SITE_URL,
     email: CONTACT_EMAIL,
-    jobTitle: "Enterprise UI Developer and Technical Lead",
+    jobTitle: "Senior Software Engineer and SAP BTP Technical Lead",
     description: SITE_DESCRIPTION,
     knowsAbout: [
       "SAP Business Technology Platform",
@@ -36,30 +35,6 @@ export function buildPersonSchema() {
       "Next.js",
     ],
     sameAs: [SITE_URL, LINKEDIN_URL, GITHUB_URL],
-  }
-}
-
-export function buildProfessionalServiceSchema() {
-  return {
-    "@type": "ProfessionalService",
-    "@id": ORGANIZATION_ID,
-    name: `${SITE_NAME} — Enterprise Development Consulting`,
-    url: absoluteUrl("/services"),
-    description: SITE_DESCRIPTION,
-    provider: { "@id": PERSON_ID },
-    areaServed: {
-      "@type": "Place",
-      name: "Worldwide",
-    },
-    serviceType: [
-      "SAP BTP Development",
-      "SAPUI5 Development",
-      "SAP Fiori Development",
-      "Salesforce Experience Cloud Development",
-      "Salesforce DevOps",
-      "Enterprise UI/UX Consulting",
-    ],
-    email: CONTACT_EMAIL,
   }
 }
 
@@ -162,7 +137,7 @@ export function buildServiceSchema(options: {
       description: options.description,
       url,
       serviceType: options.serviceType ?? options.name,
-      provider: { "@id": ORGANIZATION_ID },
+      provider: { "@id": PERSON_ID },
       areaServed: {
         "@type": "Place",
         name: "Worldwide",
@@ -196,7 +171,7 @@ export function buildBlogPostingSchema(options: {
       datePublished: options.datePublished,
       dateModified: options.dateModified ?? options.datePublished,
       author: { "@id": PERSON_ID },
-      publisher: { "@id": ORGANIZATION_ID },
+      publisher: { "@id": PERSON_ID },
       mainEntityOfPage: { "@id": `${url}#webpage` },
       inLanguage: "en-US",
       keywords: options.keywords?.join(", "),
@@ -210,7 +185,7 @@ export function buildBlogPostingSchema(options: {
       datePublished: options.datePublished,
       dateModified: options.dateModified ?? options.datePublished,
       author: { "@id": PERSON_ID },
-      publisher: { "@id": ORGANIZATION_ID },
+      publisher: { "@id": PERSON_ID },
       mainEntityOfPage: { "@id": `${url}#webpage` },
     },
   ]
@@ -292,5 +267,5 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
 }
 
 export function buildGlobalSchemas() {
-  return [buildPersonSchema(), buildProfessionalServiceSchema(), buildWebSiteSchema()]
+  return [buildPersonSchema(), buildWebSiteSchema()]
 }

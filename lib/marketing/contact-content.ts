@@ -2,56 +2,39 @@ import type { Metadata } from "next"
 import type { FaqItem } from "./types"
 
 export const contactMetadata: Metadata = {
-  title: "Contact Bryan Cash | Hire an SAP BTP & Salesforce Developer",
+  title: "Contact Bryan Cash | Senior Software Engineer & SAP BTP Technical Lead",
   description:
-    "Contact Bryan Cash to discuss SAP BTP development, SAPUI5/Fiori apps, Salesforce Experience Cloud, DevOps, and enterprise UI consulting engagements.",
+    "Contact Bryan Cash about full-time Senior Software Engineer, SAP BTP Technical Lead, SAPUI5/Fiori, enterprise frontend, and application leadership opportunities.",
 }
 
 export const contactContent = {
-  h1: "Start a Project or Consulting Engagement",
+  h1: "Discuss a Full-Time Engineering Role",
   subtitle:
-    "Tell me about your initiative. I typically respond within one to two business days.",
+    "Recruiters, hiring managers, and engineering leaders can reach me directly about senior software engineering and SAP BTP technical lead opportunities.",
   intro: [
-    "Whether you need an SAP BTP portal architect, SAPUI5 developer, Salesforce Experience Cloud specialist, or release management support, a short overview helps me determine fit quickly.",
-    "Include your timeline, primary technology stack, and whether you are looking for project delivery, augmentation, or advisory support.",
-  ],
-  engagementTypes: [
-    {
-      title: "Project Delivery",
-      description:
-        "Defined scope: portal launch, application suite, governance documentation, or release stabilization.",
-    },
-    {
-      title: "Team Augmentation",
-      description:
-        "Embed on an active SAP or Salesforce program with hands-on development or release ownership.",
-    },
-    {
-      title: "Architecture & Advisory",
-      description:
-        "Extensibility strategy, UX standards, or technical reviews before major investment.",
-    },
+    "I am most interested in senior software engineering and SAP BTP technical lead roles where hands-on implementation, architecture, integration, and delivery leadership overlap.",
+    "A useful first message includes the role or title, company, work arrangement or location, compensation range if available, primary technology stack, and a short description of the team or program.",
   ],
   faq: [
     {
-      question: "What should I include in my message?",
+      question: "What roles are the strongest fit?",
       answer:
-        "Organization (if shareable), timeline, platforms involved (SAP BTP, SAPUI5, Salesforce, etc.), team structure, and whether you need development, DevOps, or UX leadership.",
+        "Senior Software Engineer roles focused on SAP BTP or enterprise frontend, SAP BTP Technical Lead roles, Senior SAPUI5/Fiori positions, and application lead roles that combine hands-on engineering with technical leadership.",
     },
     {
-      question: "Do you sign NDAs?",
+      question: "What should a recruiter include in the first message?",
       answer:
-        "Yes. Confidential details can be discussed under NDA after initial fit is established.",
+        "Company, role or title, work arrangement and location, compensation range if available, primary technology stack, and a short description of the team or program are enough to establish fit quickly.",
     },
     {
-      question: "What is your availability?",
+      question: "Can I review a resume first?",
       answer:
-        "Availability varies by engagement. Share your target start date and duration; I will confirm capacity in my reply.",
+        "Yes. The Experience section includes a recruiter-focused resume view and the current downloadable PDF, along with selected case studies that show ownership and delivery depth.",
     },
     {
-      question: "Prefer email or a call?",
+      question: "Do you still consider consulting work?",
       answer:
-        "Email is the best starting point. We can schedule a discovery call once scope is roughly aligned.",
+        "Select enterprise consulting remains available, but cashbryan.com is primarily focused on full-time engineering opportunities. Client website and product work belongs with Dorsyth.",
     },
   ] satisfies FaqItem[],
 }
