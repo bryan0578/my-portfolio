@@ -4,6 +4,9 @@ import createMDX from "@next/mdx";
 const nextConfig = {
   allowedDevOrigins: ['192.168.4.65'],
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
+  images: {
+    unoptimized: true,
+  },
   async redirects() {
     return [
       { source: "/work-with-me", destination: "/consulting", permanent: true },
